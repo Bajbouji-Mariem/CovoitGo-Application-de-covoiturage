@@ -149,9 +149,9 @@ CovoitGo/
 │   ├── queries.sql
 │  
 ├── images/
-│   ├── use-case.png
-│   ├── use-case.png
-│   ├── use-case.png
+│   ├── ERD.png
+│   ├── useCase.png
+│   ├── interface.png
 │
 └── README.md
 ```
