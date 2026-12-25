@@ -11,7 +11,7 @@
 
     $connection=new mysqli($host,$username,$password,$dbname,$port);
     
-    echo "connectoon successfuly ";
+    
 
    }
    catch(mysqli_sql_exception $e)

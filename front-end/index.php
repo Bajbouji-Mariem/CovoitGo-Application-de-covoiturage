@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,11 +9,11 @@
 </head>
 <body>
 <header class="site-header">
-  <a class="logo" href="index.html"><span class="logo-mark">C</span> Covoit<span>Go</span></a>
+  <a class="logo" href="index.php"><span class="logo-mark">C</span> Covoit<span>Go</span></a>
   <nav class="nav">
-    <a class="active" href="index.html">Accueil</a><a href="trips.html">Trajets</a><a href="reservations.html">Mes réservations</a>
+    <a class="active" href="index.php">Accueil</a><a href="trips.php">Trajets</a><a href="reservations.php">Mes réservations</a>
   </nav>
-  <div class="header-actions"><a class="btn btn-light" href="login.html">Connexion</a><a class="btn btn-primary" href="register.html">Créer un compte</a></div>
+  <div class="header-actions"><a class="btn btn-light" href="login.php">Connexion</a><a class="btn btn-primary" href="register.php">Créer un compte</a></div>
 </header>
 <main>
   <section class="hero">
@@ -20,7 +21,7 @@
       <span class="eyebrow">LE COVOITURAGE, PLUS SIMPLE</span>
       <h1>La route est plus belle <em>à plusieurs.</em></h1>
       <p>Trouvez un trajet, partagez les frais et faites de belles rencontres. Votre prochain voyage commence ici.</p>
-      <a class="btn btn-primary btn-large" href="trips.html">Trouver un trajet <span>→</span></a>
+      <a class="btn btn-primary btn-large" href="trips.php">Trouver un trajet <span>→</span></a>
       <div class="trust-row"><div class="avatar-stack"><i>Y</i><i>S</i><i>M</i><i>+</i></div><span><strong>Une communauté</strong><br>qui voyage ensemble</span></div>
     </div>
     <div class="hero-art">
@@ -31,15 +32,8 @@
     </div>
   </section>
 
-  <section class="search-panel">
-    <div class="search-heading"><div><span class="eyebrow">VOTRE PROCHAIN VOYAGE</span><h2>Où souhaitez-vous aller ?</h2></div><span class="search-note">Quelques clics suffisent.</span></div>
-    <form class="search-grid" action="trips.html">
-      <label><span>Départ</span><input type="text" name="departure" placeholder="Ex. Rabat"></label>
-      <label><span>Destination</span><input type="text" name="destination" placeholder="Ex. Casablanca"></label>
-      <label><span>Date</span><input type="date" name="date"></label>
-      <button class="btn btn-primary search-button" type="submit">Rechercher <span>→</span></button>
-    </form>
-  </section>
+ 
+
 
   <section class="section">
     <div class="section-heading"><div><span class="eyebrow">SIMPLE COMME BONJOUR</span><h2>Comment ça marche ?</h2></div><p>Partez l'esprit tranquille en trois étapes.</p></div>
@@ -50,7 +44,7 @@
     </div>
   </section>
 
-  <section class="cta-band"><div><span class="eyebrow">VOUS AVEZ UNE VOITURE ?</span><h2>Transformez vos places libres en belles rencontres.</h2></div><a class="btn btn-white" href="publish-trip.html">Publier un trajet →</a></section>
+  <section class="cta-band"><div><span class="eyebrow">VOUS AVEZ UNE VOITURE ?</span><h2>Transformez vos places libres en belles rencontres.</h2></div><a class="btn btn-white" href="publish-trip.php">Publier un trajet →</a></section>
 </main>
-<footer class="footer"><a class="logo" href="index.html">Covoit<span>Go</span></a><p>Voyagez ensemble. Allez plus loin.</p><small>© 2026 CovoitGo — Tous droits réservés.</small></footer>
+<footer class="footer"><a class="logo" href="index.php">Covoit<span>Go</span></a><p>Voyagez ensemble. Allez plus loin.</p><small>© 2026 CovoitGo — Tous droits réservés.</small></footer>
 </body></html>
