@@ -10,7 +10,8 @@ L'objectif est de faciliter les déplacements partagés tout en offrant une exp�
 
 ## Aperçu de l'application
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9515562b-b440-41c8-bf07-444647706d37" />
+<img width="1829" height="982" alt="image" src="https://github.com/user-attachments/assets/42031b01-f059-433f-89eb-0006e9a3ae40" />
+
 
 
 ## ✨ Fonctionnalités
