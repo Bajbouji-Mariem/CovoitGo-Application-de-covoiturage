@@ -83,7 +83,7 @@ L'application applique plusieurs mesures pour protéger les données :
 ### 1. Cloner le projet
 
 ```bash
-git clone <URL_DU_DEPOT_GITHUB>
+git clone https://github.com/Bajbouji-Mariem/CovoitGo-Application-de-covoiturage.git CovoitGo
 ```
 
 ### 2. Accéder au dossier
@@ -143,11 +143,15 @@ CovoitGo/
 │   ├── dashboard.php
 │   └── style.css
 │
-├── database.sql
-│
-├── erd.png
-│
-├── use-case.png
+├── Data-Bases/
+│   ├── database.sql
+│   ├── data.sql
+│   ├── queries.sql
+│  
+├── images/
+│   ├── use-case.png
+│   ├── use-case.png
+│   ├── use-case.png
 │
 └── README.md
 ```
