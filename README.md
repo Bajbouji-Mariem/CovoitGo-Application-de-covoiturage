@@ -62,7 +62,8 @@ Les relations entre les tables sont assurées par des clés étrangères :
 
 ## Diagramme de cas d'utilisation (Use Case)
 
-<!-- Ajouter ici l'image de votre diagramme Use Case -->
+<img width="758" height="847" alt="image" src="https://github.com/user-attachments/assets/7088d05d-5acd-48a5-94f6-507515cd5a30" />
+
 
 ## 🔐 Sécurité et validation
 
