@@ -55,8 +55,8 @@ Les relations entre les tables sont assurées par des clés étrangères :
 - Une réservation peut être associée à un avis.
 
 ## Schéma ERD
+<img width="796" height="863" alt="image" src="https://github.com/user-attachments/assets/ca6fddd4-c458-4969-8886-c31478a2f983" />
 
-<!-- Ajouter ici l'image de votre diagramme ERD -->
 
 ## Diagramme de cas d'utilisation (Use Case)
 
