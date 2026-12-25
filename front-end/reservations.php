@@ -47,7 +47,7 @@ try {
     $result = $stmt->get_result();
 
     $infos = $result->fetch_all(MYSQLI_ASSOC);
-    echo $type;
+  
     $stmt->close();
    
 } catch (mysqli_sql_exception $e) {
@@ -85,6 +85,9 @@ try {
             <a href="index.php">Accueil</a>
             <a href="trips.php">Trajets</a>
             <a class="active" href="reservations.php">Mes réservations</a>
+            <?php if($type === "conducteur") : ?>
+             <a href="dashboard.php">Dashboard</a>
+             <?php endif; ?>
         </nav>
 
         <div class="header-actions">
@@ -98,9 +101,11 @@ try {
 
     <main class="page-wrap">
 
-        <div class="page-intro">
+
+        <div class="page-intro" style="position: relative;">
 
             <span class="eyebrow">VOTRE ESPACE</span>
+
 
             <?php if ($type === "conducteur"): ?>
 
@@ -115,6 +120,9 @@ try {
                 <p>Retrouvez ici vos prochains voyages et leur statut.</p>
 
             <?php endif; ?>
+             <a class="btn btn-primary btn-full" style="position: absolute;top:0;right:0; width:30%" href="trips.php"
+            >Réserver maintenant</a
+          >
 
         </div>
 

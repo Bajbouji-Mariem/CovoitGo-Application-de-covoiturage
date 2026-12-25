@@ -1,7 +1,21 @@
 <?php
    
-
+   
     require_once "../backend/config.php";
+     session_start();
+
+      mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+      // Vérification de la connexion
+      if (!isset($_SESSION["user_id"]) || !isset($_SESSION["type"])) {
+          header("Location: login.php");
+          exit;
+      }
+
+      $type = $_SESSION["type"];
+
+     
+
     if(empty($_GET["id_trip"]))
       {
         header("Location:trips.php");
@@ -37,10 +51,23 @@
         <a href="index.php">Accueil</a
         ><a class="active" href="trips.php">Trajets</a
         ><a href="reservations.php">Mes réservations</a>
+        <?php if($type === "conducteur") : ?>
+             <a href="dashboard.php">Dashboard</a>
+             <?php endif; ?>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-light" href="login.php">Connexion</a
-        ><a class="btn btn-primary" href="register.php">Créer un compte</a>
+    <?php     
+    session_start();
+    if (isset($_SESSION["user_id"]) || isset($_SESSION["type"])) :?>
+   <div class="header-actions">
+            <a class="btn btn-light red-btn" href="logout.php">
+                Deconnexion
+            </a>
+        </div>
+    <?php else:  ?>  
+
+  <div class="header-actions"><a class="btn btn-light" href="login.php">Connexion</a><a class="btn btn-primary" href="register.php">Créer un compte</a></div>
+   <?php endif; ?>
       </div>
     </header>
     <main class="page-wrap narrow">

@@ -1,7 +1,15 @@
 <?php
     require_once "../backend/config.php";
-    session_start();
+     require_once "../backend/config.php";
+     session_start();
+
+      mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+      // Vérification de la connexion
     
+      $type = $_SESSION["type"];
+
+     
     
    $depart = trim($_POST["depart"] ?? "");
    $arrival = trim($_POST["arrival"] ?? "");
@@ -11,21 +19,25 @@
         $sql = "SELECT * FROM trips as t inner join users u on t. id_conducteur= u.id_user";
         
       }
-    else
+    else 
       {
        $sql = " SELECT * FROM trips as t inner join users u on t. id_conducteur= u.id_user where depart_city='$depart' and arrival_city='$arrival' and date='$date'";
+      
+  
 
       }
      
       
        $result = $connection -> query($sql);
+       
+       
        if (!$result) {
-    die("Erreur SQL : " . $connection->error);
-}
+          die("Erreur SQL : " . $connection->error);
+      }
 
        $trips=$result -> fetch_all(MYSQLI_ASSOC);
+       
      
-    
  ?>
 
 <!doctype html>
@@ -45,10 +57,23 @@
         <a href="index.php">Accueil</a
         ><a class="active" href="trips.php">Trajets</a
         ><a href="reservations.php">Mes réservations</a>
+        <?php if($type === "conducteur") : ?>
+             <a href="dashboard.php">Dashboard</a>
+             <?php endif; ?>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-light" href="login.php">Connexion</a
-        ><a class="btn btn-primary" href="register.php">Créer un compte</a>
+        <?php     
+    session_start();
+    if (isset($_SESSION["user_id"]) || isset($_SESSION["type"])) :?>
+   <div class="header-actions">
+            <a class="btn btn-light red-btn" href="logout.php">
+                Deconnexion
+            </a>
+        </div>
+    <?php else:  ?>  
+
+  <div class="header-actions"><a class="btn btn-light" href="login.php">Connexion</a><a class="btn btn-primary" href="register.php">Créer un compte</a></div>
+   <?php endif; ?>
       </div>
     </header>
     <main class="page-wrap">
@@ -63,13 +88,26 @@
         ><label><span>Date du voyage</span><input type="date"  name="date" /></label
         ><button class="btn btn-primary" type="submit">Rechercher</button>
       </form>
-      <div class="results-top">
-        <h2>Trajets disponibles <span class="count">03</span></h2>
+      <div >
+         <div style="text-align: center;font-weight: bolder; font-size: 24px;">
+           <?php
+              if(empty($trips))
+              {
+                echo "Aucun trajet disponible";
+              }
+           ?>
+        </div>
+        
+      </div>
+      <div class="trip-list">
+        <?php if(!empty($trips)) : ?>
+       <div class="results-top">
+        <h2>Trajets disponibles <span class="count"><?= count($trips) ?></span></h2>
         <span class="muted"
           >Exemples de trajets à remplacer par les données MySQL</span
         >
-      </div>
-      <div class="trip-list">
+        </div>
+        <?php endif; ?>
         <?php foreach($trips as $trip) : ?>
          
          <article class="trip-card">

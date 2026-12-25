@@ -1,4 +1,23 @@
+<?php
+session_start();
 
+require_once "../backend/config.php";
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+
+// Vérification de la connexion
+if (!isset($_SESSION["user_id"]) || !isset($_SESSION["type"])) {
+    header("Location: login.php");
+    exit;
+}
+$type = $_SESSION["type"];
+
+if ($type !== "conducteur" && $type !== "passager") {
+    header("Location: login.php");
+    exit;
+}
+
+?>
 
 <!doctype html>
 <html lang="fr">
@@ -16,11 +35,19 @@
       <nav class="nav">
         <a href="index.php">Accueil</a><a href="trips.php">Trajets</a
         ><a href="reservations.php">Mes réservations</a>
+        <a href="dashboard.php">Dashboard</a>
+        
       </nav>
       <div class="header-actions">
+        
         <a class="btn btn-primary" href="publish-trip.php"
           >+ Publier un trajet</a
         >
+         <div class="header-actions">
+            <a class="btn btn-light red-btn" href="logout.php">
+                Deconnexion
+            </a>
+        </div>
       </div>
     </header>
     <main class="page-wrap">
