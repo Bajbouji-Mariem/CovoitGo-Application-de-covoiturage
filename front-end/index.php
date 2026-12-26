@@ -74,8 +74,9 @@
       <article class="feature-card"><span class="feature-icon">↗</span><h3>3. Voyagez</h3><p>Rencontrez votre conducteur et profitez du voyage ensemble.</p></article>
     </div>
   </section>
-
+  <?php if($type === "conducteur") : ?>
   <section class="cta-band"><div><span class="eyebrow">VOUS AVEZ UNE VOITURE ?</span><h2>Transformez vos places libres en belles rencontres.</h2></div><a class="btn btn-white" href="publish-trip.php">Publier un trajet →</a></section>
+  <?php endif; ?>
 </main>
 <footer class="footer"><a class="logo" href="index.php">Covoit<span>Go</span></a><p>Voyagez ensemble. Allez plus loin.</p><small>© 2026 CovoitGo — Tous droits réservés.</small></footer>
 </body></html>

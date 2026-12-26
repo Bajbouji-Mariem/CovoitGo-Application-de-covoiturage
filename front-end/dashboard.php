@@ -17,6 +17,21 @@ if ($type !== "conducteur" && $type !== "passager") {
     exit;
 }
 
+
+try
+{
+  $sql = "select * from users u inner join trips t on u.id_user=t.id_conducteur where id_user=? ";
+  $stmt = $connection->prepare($sql);
+  $stmt->bind_param("i", $_SESSION["user_id"]);
+  $stmt->execute();
+  $result = $stmt->get_result();
+  $conducteur = $result->fetch_assoc();
+ 
+}
+catch (mysqli_sql_exception $e)
+{
+  echo "<script> console.log('Erreur:',". json_encode($e->getMessage()) .")</script>";
+}
 ?>
 
 <!doctype html>
@@ -51,22 +66,60 @@ if ($type !== "conducteur" && $type !== "passager") {
       </div>
     </header>
     <main class="page-wrap">
-      <div class="page-intro">
+      <div class="page-intro" style ="position:relative">
         <span class="eyebrow">ESPACE PERSONNEL</span>
-        <h1>Bonjour,👋</h1>
+        <h1>Bonjour,<?= htmlspecialchars($conducteur["name"]); ?>👋</h1>
         <p>Voici un aperçu de votre activité sur CovoitGo.</p>
+         <a class="btn btn-primary btn-full" style="position: absolute;top:0;right:0; width:30%" href="trip-details.php"
+            >Rechercher un trajet</a
+          >
       </div>
       <div class="stats-grid">
         <article class="stat-card">
-          <span>Trajets publiés</span><strong>08</strong
+         <?php 
+                    try
+                      {
+                        $connection->begin_transaction();
+                        $sql = "select count(*) as count from  trips  where id_conducteur=?;";
+                        $stmt = $connection->prepare($sql);
+                        $stmt->bind_param("i", $_SESSION["user_id"]);
+                        $stmt->execute();
+                        $result = $stmt->get_result();
+                        $count = $result->fetch_assoc();
+                        $stmt->close();
+                        $sql = "select count(r.id_reservation) as count from users u inner join trips t  on u.id_user=t.id_conducteur inner join Reservations r  on t.id_trip=r.id_trip where u.id_user=?";
+                        $stmt = $connection->prepare($sql);
+                        $stmt->bind_param("i", $_SESSION["user_id"]);
+                        $stmt->execute();
+                        $result = $stmt->get_result();
+                        $countRes = $result->fetch_assoc();
+                        $stmt->close();
+                        $sql = " select  sum(t.dispo_seats) as sum from users u inner join trips t  on u.id_user=t.id_conducteur  where u.id_user=?";
+                        $stmt = $connection->prepare($sql);
+                        $stmt->bind_param("i", $_SESSION["user_id"]);
+                        $stmt->execute();
+                        $result = $stmt->get_result();
+                        $countPlace =$result->fetch_assoc();
+                        $stmt->close();
+                       
+
+                        
+                      }
+                      catch (mysqli_sql_exception $e)
+                      {
+                        $connection->rollback();
+                        echo "<script> console.log('Erreur:',". json_encode($e->getMessage()) .")</script>";
+                      }
+          ?>
+          <span>Trajets publiés</span><strong><?= htmlspecialchars(json_encode($count["count"])) ?></strong
           ><small>Depuis votre inscription</small>
         </article>
         <article class="stat-card">
-          <span>Réservations reçues</span><strong>24</strong
+          <span>Réservations reçues</span><strong><?= htmlspecialchars(json_encode($countRes["count"])) ?></strong
           ><small>Sur tous vos trajets</small>
         </article>
         <article class="stat-card">
-          <span>Places disponibles</span><strong>12</strong
+          <span>Places disponibles</span><strong><?= htmlspecialchars(json_encode((int) $countPlace["sum"])) ?></strong
           ><small>Sur vos trajets à venir</small>
         </article>
       </div>
@@ -82,10 +135,10 @@ if ($type !== "conducteur" && $type !== "passager") {
           <h3>Publier un trajet</h3>
           <p>Proposez un nouveau voyage.</p></a
         ><a class="feature-card feature-link" href="trips.php"
-          ><span class="feature-icon">⌕</span>
-          <h3>Voir les trajets</h3>
-          <p>Consultez les trajets disponibles.</p></a
-        ><a class="feature-card feature-link" href="reservations.php"
+          ><span class="feature-icon">💬</span>
+          <h3>Voir les commentaires</h3>
+          <p>Consultez les commentaires disponibles.</p></a
+        ><a class="feature-card feature-link" href=".php"
           ><span class="feature-icon">▤</span>
           <h3>Mes réservations</h3>
           <p>Suivez vos réservations.</p></a

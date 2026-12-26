@@ -40,7 +40,18 @@
         <a href="dashboard.php">Dashboard</a>
       </nav>
       <div class="header-actions">
-        <a class="btn btn-light" href="login.php">Connexion</a>
+    <?php     
+    session_start();
+    if (isset($_SESSION["user_id"]) || isset($_SESSION["type"])) :?>
+   <div class="header-actions">
+            <a class="btn btn-light red-btn" href="logout.php">
+                Deconnexion
+            </a>
+        </div>
+    <?php else:  ?>  
+
+  <div class="header-actions"><a class="btn btn-light" href="login.php">Connexion</a><a class="btn btn-primary" href="register.php">Créer un compte</a></div>
+   <?php endif; ?>
       </div>
     </header>
     <main class="page-wrap narrow">

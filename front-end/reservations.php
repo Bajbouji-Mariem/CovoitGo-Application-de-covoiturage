@@ -49,7 +49,39 @@ try {
     $infos = $result->fetch_all(MYSQLI_ASSOC);
   
     $stmt->close();
+    
+    if($_SERVER["REQUEST_METHOD"] === "POST") {
+    $connection -> begin_transaction(); 
+    $id= $_SESSION["user_id"];
+    $idRES=$_POST["id_reservation"];
+    $idTrip=$_POST["id_trip"];
+    $seats = $_POST["nombre_seats"];
    
+     try{
+         $status="annulée";
+        //modifier les status de réservations 
+        $sql = "update Reservations set status=?  where  id_reservation = ? AND id_passager = ?";
+        $stmt=$connection->prepare($sql);
+        $smt = $stmt->bind_param("sii",$status,$idRES,$id);
+        $stmt->execute();
+        $stmt->close();
+        //update the nombre des places dispo dans le trajets 
+        $sql = "update trips set dispo_seats=dispo_seats+?  where id_trip=?";
+        $stmt=$connection->prepare($sql);
+        $smt = $stmt->bind_param("ii", $seats,$idTrip);
+        $stmt->execute();
+        $stmt->close();
+
+        $connection->commit();  
+       header("Location:reservations.php");
+       exit;
+     }  
+     catch(Exception $e) {
+        echo "<script> console.log('Erreur:',".json_encode($e->getMessage()).")</script>";
+        $connection->rollback();
+     
+     }
+  }
 } catch (mysqli_sql_exception $e) {
 
     error_log($e->getMessage());
@@ -164,6 +196,11 @@ try {
                                     <th>Passager</th>
 
                                 <?php endif; ?>
+                                <?php if ($type === "passager"): ?>
+
+                                    <th>Annulation</th>
+
+                                <?php endif; ?>
 
                             </tr>
 
@@ -189,11 +226,11 @@ try {
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars($info["dispo_seats"]) ?>
+                                        <?= htmlspecialchars($info["nombre_seats"]) ?>
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars($info["price"]) ?> DH
+                                        <?= htmlspecialchars($info["price"]*$info["nombre_seats"]) ?> DH
                                     </td>
 
                                     <td>
@@ -255,10 +292,52 @@ try {
                                         </td>
 
                                     <?php endif; ?>
+                                    <?php if ($type === "passager"): ?>
+
+                                            <td>
+
+                                                <?php if (
+                                                    $info["status"] === "en_attente" ||
+                                                    $info["status"] === "confirmée"
+                                                ): ?>
+
+                                                    <form method="POST"
+                                                        onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+
+                                                       
+                                                             <input type="hidden"
+                                                            name="id_reservation"
+                                                            value="<?= $info["id_reservation"] ?>"> 
+                                                          <input type="hidden"
+                                                            name="nombre_seats"
+                                                            value="<?= $info["nombre_seats"] ?>"> 
+                                                             <input type="hidden"
+                                                            name="id_trip"
+                                                            value="<?= $info["id_trip"] ?>"> 
+                                                    <button type="submit"
+                                                            name="annuler"
+                                                            value="1"
+                                                            class="btn-cancel">
+
+                                                        Annuler
+
+                                                    </button>
+
+                                                </form>
+
+                                            <?php else: ?>
+
+                                                <span>______</span>
+
+                                            <?php endif; ?>
+
+                                        </td>
+                                       <?php endif; ?>
 
                                 </tr>
 
                             <?php endforeach; ?>
+
 
                         </tbody>
 

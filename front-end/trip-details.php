@@ -1,3 +1,4 @@
+
 <?php
    
    
@@ -5,15 +6,12 @@
      session_start();
 
       mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-      // Vérification de la connexion
-      if (!isset($_SESSION["user_id"]) || !isset($_SESSION["type"])) {
-          header("Location: login.php");
-          exit;
-      }
-
-      $type = $_SESSION["type"];
-
+      
+    
+            $type = $_SESSION["type"];
+        
+     
+      
      
 
     if(empty($_GET["id_trip"]))
@@ -29,6 +27,7 @@
     $trip= $result->fetch_assoc();
     $stmt->close();
     // echo "<script>console.log(".json_encode($trip).") </script>";
+    
 
 
 ?>
@@ -81,7 +80,7 @@
         <section class="content-card">
           <h2>Informations du trajet</h2>
           <div class="detail-route">
-            <div><strong><?= htmlspecialchars($trip["hour"]) ?></strong></div>
+            <div><strong><?= htmlspecialchars($trip["depart_city"]) ?> <em>→</em> <?= htmlspecialchars($trip["arrival_city"]) ?></strong></div>
           </div>
           <div class="info-grid">
             <div><small>Date</small><strong><?= htmlspecialchars($trip["date"]) ?></strong></div>
@@ -89,6 +88,7 @@
               <small>Places disponibles</small><strong><?= htmlspecialchars($trip["dispo_seats"]) ?></strong>
             </div>
             <div><small>Prix par place</small><strong><?= htmlspecialchars($trip["price"]) ?> DH</strong></div>
+            <div><small>Heurs </small> <strong><?= substr(htmlspecialchars($trip["hour"]) ,0,5) ?></strong></div>
           </div>
           <hr />
           <h2>À propos du conducteur</h2>
@@ -114,22 +114,127 @@
             l'heure au point de rendez-vous.
           </p>
         </section>
-        <aside class="booking-card">
+        <form class="booking-card" method="POST">
           <span class="eyebrow">VOTRE RÉSERVATION</span>
-          <h2>60 DH <small>/ place</small></h2>
+          <h2><?= htmlspecialchars($trip["price"]) ?> DH <small>/ place</small></h2>
           <label
             ><span>Nombre de places</span
-            ><select>
-              <option>1 place</option>
-              <option>2 places</option>
-              <option>3 places</option>
-            </select></label
+            ><input type="number" name="seats" placeholder="5 places .."/>
+            <input type="text" hidden value="<?=htmlspecialchars($_SESSION["user_id"])  ?>" />
+</label
           >
-          <p class="muted">Connectez-vous pour confirmer votre réservation.</p>
-          <a class="btn btn-primary btn-full" href="login.php"
-            >Réserver maintenant</a
-          >
-        </aside>
+          <?php
+          
+         
+       if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+      // Vérification de la connexion
+      if (!isset($_SESSION["user_id"]) || empty($_SESSION["user_id"]) ) {
+          header("Location: login.php");
+          exit;
+      }
+      
+         
+     $id_passager = $_SESSION["user_id"];
+    $id_trip = (int)$_GET["id_trip"];
+    $seats = trim($_POST["seats"] ?? "");
+    $status = "en_attente";
+   
+    // 1. Vérification du nombre de places
+
+    if ($seats === "" || !ctype_digit($seats) || (int)$seats <= 0) {
+
+        $message = "Veuillez choisir un nombre de places valide.";
+
+        $typeMessage = "Error";
+    } else {
+
+        $seats = (int)$seats;
+
+        try {
+
+            $connection->begin_transaction();
+
+            // 2. Vérifier et diminuer les places disponibles
+
+            $sql = "UPDATE trips
+                    SET dispo_seats = dispo_seats - ?
+                    WHERE id_trip = ?
+                    AND dispo_seats >= ?";
+
+            $stmt = $connection->prepare($sql);
+
+            $stmt->bind_param("iii", $seats, $id_trip, $seats);
+
+            $stmt->execute();
+
+            // 3. Vérifier si une ligne a été modifiée
+
+            if ($stmt->affected_rows === 0) {
+
+                $connection->rollback();
+
+                $message = "Désolé, aucune place disponible ou nombre de places insuffisant.";
+                $typeMessage = "Error";
+
+            } else {
+
+                $stmt->close();
+
+                // 4. Ajouter la réservation
+
+                $sql = "INSERT INTO Reservations
+                        (id_passager, id_trip, nombre_seats, `date`, status)
+                        VALUES (?, ?, ?, CURDATE(), ?)";
+
+                $stmt = $connection->prepare($sql);
+
+                $stmt->bind_param(
+                    "iiis",
+                    $id_passager,
+                    $id_trip,
+                    $seats,
+                    $status
+                );
+
+                $stmt->execute();
+
+                $stmt->close();
+
+                // 5. Valider la transaction
+
+                $connection->commit();
+
+                
+                 header("Location: reservations.php");
+                exit;
+
+            }
+         if (isset($_GET["success"])) {
+               $message = "Réservation effectuée avec succès !";
+                $typeMessage = "success";
+            }
+        } catch (Throwable $e) {
+
+            $connection->rollback();
+
+            error_log($e->getMessage());
+
+            $message = "Une erreur est survenue lors de la réservation.";
+           $typeMessage = "Error";
+        }
+    }
+
+    
+}
+          ?>
+          <?php if (!empty($message)): ?>
+          <div class="<?= $typeMessage; ?>" style="width:100%;text-align: center;padding: 2px;font-size: 13px; "><?=htmlspecialchars($message) ?></div>
+        
+         <?php endif; ?>
+          <button class="btn btn-primary btn-full" style="margin-top: 5px;" type="submit"
+            >Réserver maintenant</button >
+    </form>
       </div>
       <section >
 
@@ -145,7 +250,6 @@
       $stmt3->execute();
       $result3= $stmt3->get_result();
       $reviews =$result3-> fetch_all(MYSQLI_ASSOC);
-      echo "<script> console.log(".json_encode($reviews).")</script>";
      if (empty($reviews)): ?>
 
         <p>Aucun avis pour le moment.</p>
