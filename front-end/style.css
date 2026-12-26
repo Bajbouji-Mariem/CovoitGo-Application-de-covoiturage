@@ -1029,3 +1029,66 @@ td {
   border-radius: 5px;
   cursor: pointer;
 }
+
+.reviews-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.reviews-stats .content-card {
+    padding: 25px;
+}
+
+.reviews-stats span {
+    color: #64748b;
+}
+
+.reviews-stats h2 {
+    margin-top: 12px;
+    color: #147d70;
+}
+
+.reviews-container {
+    padding: 25px;
+}
+
+.review-card {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    margin-top: 18px;
+    background: white;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-rating {
+    color: #eab308;
+    font-size: 18px;
+}
+
+.review-trip,
+.review-date {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.review-comment {
+    color: #475569;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .reviews-stats {
+        grid-template-columns: 1fr;
+    }
+}
