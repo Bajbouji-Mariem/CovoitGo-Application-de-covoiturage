@@ -50,7 +50,7 @@ catch (mysqli_sql_exception $e)
       <nav class="nav">
         <a href="index.php">Accueil</a><a href="trips.php">Trajets</a
         ><a href="reservations.php">Mes réservations</a>
-        <a href="dashboard.php">Dashboard</a>
+        <a class="active"  href="dashboard.php">Dashboard</a>
         
       </nav>
       <div class="header-actions">
@@ -134,15 +134,14 @@ catch (mysqli_sql_exception $e)
           ><span class="feature-icon">＋</span>
           <h3>Publier un trajet</h3>
           <p>Proposez un nouveau voyage.</p></a
-        ><a class="feature-card feature-link" href="trips.php"
+        ><a class="feature-card feature-link" href="comment.php"
           ><span class="feature-icon">💬</span>
           <h3>Voir les commentaires</h3>
           <p>Consultez les commentaires disponibles.</p></a
-        ><a class="feature-card feature-link" href=".php"
+        ><a class="feature-card feature-link" href="reservations.php"
           ><span class="feature-icon">▤</span>
           <h3>Mes réservations</h3>
-          <p>Suivez vos réservations.</p></a
-        >
+          <p>Suivez vos réservations.</p></a>
       </div>
     </main>
     <footer class="footer"><small>© 2026 CovoitGo</small></footer>

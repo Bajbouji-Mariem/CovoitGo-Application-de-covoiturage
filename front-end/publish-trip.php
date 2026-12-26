@@ -37,7 +37,7 @@
       <nav class="nav">
         <a href="index.php">Accueil</a><a href="trips.php">Trajets</a
         ><a href="reservations.php">Mes réservations</a>
-        <a href="dashboard.php">Dashboard</a>
+        <a class="active"  href="dashboard.php">Dashboard</a>
       </nav>
       <div class="header-actions">
     <?php     
