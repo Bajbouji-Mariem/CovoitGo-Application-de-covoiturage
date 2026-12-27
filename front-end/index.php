@@ -31,6 +31,7 @@
     <a href="reservations.php">Mes réservations</a>
     <?php if($type === "conducteur") : ?>
              <a href="dashboard.php">Dashboard</a>
+             <a href="MesTrajets.php">Mes Trajets</a>
              <?php endif; ?>
   </nav>
   <?php     

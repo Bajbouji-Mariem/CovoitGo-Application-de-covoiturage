@@ -119,6 +119,7 @@ try {
             <a class="active" href="reservations.php">Mes réservations</a>
             <?php if($type === "conducteur") : ?>
              <a href="dashboard.php">Dashboard</a>
+             <a href="MesTrajets.php">Mes Trajets</a>
              <?php endif; ?>
         </nav>
 
@@ -144,17 +145,19 @@ try {
                 <h1>Réservations reçues</h1>
 
                 <p>Retrouvez les passagers qui ont réservé vos trajets.</p>
+                   <a class="btn btn-primary" style="position: absolute;top:0;right:0; width:30%" href="publish-trip.php"
+          >+ Publier un trajet</a>
 
             <?php else: ?>
 
                 <h1>Mes réservations</h1>
 
                 <p>Retrouvez ici vos prochains voyages et leur statut.</p>
-
-            <?php endif; ?>
-             <a class="btn btn-primary" style="position: absolute;top:0;right:0; width:30%" href="publish-trip.php"
-          >+ Publier un trajet</a
+                   <a class="btn btn-primary" style="position: absolute;top:0;right:0; width:30%" href="publish-trip.php"
+          >Reserver un trajet</a
         >
+            <?php endif; ?>
+          
 
         </div>
 
@@ -188,16 +191,17 @@ try {
                                 <th>Places</th>
 
                                 <th>Total</th>
-
-                                <th>Statut</th>
-
                                 <?php if ($type === "conducteur"): ?>
 
                                     <th>Passager</th>
 
                                 <?php endif; ?>
-                                <?php if ($type === "passager"): ?>
 
+                               
+
+                                
+                                <?php if ($type === "passager"): ?>
+                                     <th>Statut</th>
                                     <th>Annulation</th>
 
                                 <?php endif; ?>
@@ -222,7 +226,7 @@ try {
                                     </td>
 
                                     <td>
-                                        <?= htmlspecialchars($info["date_trip"]) ?>
+                                        <?= htmlspecialchars($info["date"]) ?>
                                     </td>
 
                                     <td>
@@ -232,6 +236,7 @@ try {
                                     <td>
                                         <?= htmlspecialchars($info["price"]*$info["nombre_seats"]) ?> DH
                                     </td>
+                                    <?php if($type==="passager") :?>
 
                                     <td>
 
@@ -284,10 +289,10 @@ try {
 
                                     </td>
 
-
+                                    <?php endif; ?>
                                     <?php if ($type === "conducteur"): ?>
 
-                                        <td class="">
+                                        <td >
                                             <?= htmlspecialchars($info["email"]) ?>
                                         </td>
 
@@ -300,7 +305,7 @@ try {
                                                     $info["status"] === "en_attente" ||
                                                     $info["status"] === "confirmée"
                                                 ): ?>
-
+                                                   
                                                     <form method="POST"
                                                         onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
 

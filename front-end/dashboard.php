@@ -51,6 +51,7 @@ catch (mysqli_sql_exception $e)
         <a href="index.php">Accueil</a><a href="trips.php">Trajets</a
         ><a href="reservations.php">Mes réservations</a>
         <a class="active"  href="dashboard.php">Dashboard</a>
+        <a href="MesTrajets.php">Mes Trajets</a>
         
       </nav>
       <div class="header-actions">
