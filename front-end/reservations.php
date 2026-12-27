@@ -152,9 +152,9 @@ try {
                 <p>Retrouvez ici vos prochains voyages et leur statut.</p>
 
             <?php endif; ?>
-             <a class="btn btn-primary btn-full" style="position: absolute;top:0;right:0; width:30%" href="trips.php"
-            >Réserver maintenant</a
-          >
+             <a class="btn btn-primary" style="position: absolute;top:0;right:0; width:30%" href="publish-trip.php"
+          >+ Publier un trajet</a
+        >
 
         </div>
 

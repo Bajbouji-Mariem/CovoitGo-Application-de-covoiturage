@@ -55,9 +55,7 @@ catch (mysqli_sql_exception $e)
       </nav>
       <div class="header-actions">
         
-        <a class="btn btn-primary" href="publish-trip.php"
-          >+ Publier un trajet</a
-        >
+        
          <div class="header-actions">
             <a class="btn btn-light red-btn" href="logout.php">
                 Deconnexion
@@ -70,9 +68,10 @@ catch (mysqli_sql_exception $e)
         <span class="eyebrow">ESPACE PERSONNEL</span>
         <h1>Bonjour,<?= htmlspecialchars($conducteur["name"]); ?>👋</h1>
         <p>Voici un aperçu de votre activité sur CovoitGo.</p>
-         <a class="btn btn-primary btn-full" style="position: absolute;top:0;right:0; width:30%" href="trip-details.php"
-            >Rechercher un trajet</a
-          >
+         
+          <a class="btn btn-primary" style="position: absolute;top:0;right:0; width:30%" href="publish-trip.php"
+          >+ Publier un trajet</a
+        >
       </div>
       <div class="stats-grid">
         <article class="stat-card">
