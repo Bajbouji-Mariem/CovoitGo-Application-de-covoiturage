@@ -123,7 +123,7 @@ try {
     <header class="site-header">
 
         <a href="index.php" class="logo">
-            <span class="logo-mark">C</span>
+            <span class="logo-mark" style="color: white;"> C</span>
             CovoitGo
         </a>
 
